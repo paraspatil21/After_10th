@@ -45,8 +45,26 @@ body {
   background: var(--bg-dark);
   color: var(--text-primary);
   min-height: 100vh;
+  min-height: 100dvh;
   overflow-x: hidden;
   line-height: 1.6;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+button {
+  touch-action: manipulation;
+}
+
+/* Safe-area padding for notched phones (iPhone X+) */
+.quiz-header {
+  padding-left: max(18px, env(safe-area-inset-left));
+  padding-right: max(18px, env(safe-area-inset-right));
+}
+
+#page-landing,
+#page-results {
+  padding-bottom: max(40px, env(safe-area-inset-bottom));
 }
 
 /* ===== ANIMATED BACKGROUND ===== */
@@ -859,22 +877,430 @@ body {
   justify-content: center;
 }
 
-/* ===== RESPONSIVE ===== */
-@media (max-width: 560px) {
+/* ===================================================
+   RESPONSIVE — Mobile-First
+   =================================================== */
+
+/* ── Tablet: ≤ 768px ── */
+@media (max-width: 768px) {
+
+  /* Landing */
+  #page-landing {
+    padding: 32px 16px;
+  }
+
+  .landing-container {
+    max-width: 100%;
+  }
+
+  .hero-title {
+    font-size: clamp(2.2rem, 10vw, 3.4rem);
+  }
+
+  .hero-subtitle {
+    font-size: 1rem;
+  }
+
+  .domain-pills {
+    gap: 8px;
+  }
+
+  .pill {
+    font-size: 0.8rem;
+    padding: 7px 14px;
+  }
+
+  .btn-primary {
+    font-size: 0.97rem;
+    padding: 14px 28px;
+  }
+
+  /* Quiz header — stack progress below logo row */
+  .quiz-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 14px 18px;
+  }
+
+  .progress-container {
+    min-width: unset;
+  }
+
+  .progress-text {
+    font-size: 0.78rem;
+  }
+
+  /* Question card */
   .question-card {
     padding: 28px 20px;
   }
 
-  .quiz-header {
-    gap: 12px;
+  .question-text {
+    font-size: 1.1rem;
+    min-height: unset;
+  }
+
+  /* Options */
+  .option-btn {
+    padding: 13px 14px;
+    font-size: 0.9rem;
+    gap: 10px;
+  }
+
+  .option-icon {
+    width: 28px;
+    height: 28px;
+    font-size: 0.9rem;
+  }
+
+  /* Nav */
+  .btn-nav {
+    padding: 12px 14px;
+    font-size: 0.88rem;
+  }
+
+  /* Results */
+  #page-results {
+    padding: 36px 14px 50px;
+  }
+
+  .results-title {
+    font-size: clamp(1.5rem, 6vw, 2.2rem);
   }
 
   .scores-grid {
     grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .score-value {
+    font-size: 2.1rem;
+  }
+
+  .radar-section {
+    padding: 24px 14px;
+  }
+
+  #radar-chart {
+    max-width: 300px;
   }
 
   .top-domain-card {
     flex-direction: column;
     text-align: center;
+    padding: 22px 20px;
+    gap: 12px;
+  }
+
+  .top-name {
+    font-size: 1.4rem;
+  }
+
+  .json-pre {
+    font-size: 0.8rem;
+    padding: 14px;
+  }
+
+  .raw-label {
+    font-size: 0.78rem;
+  }
+}
+
+/* ── Mobile: ≤ 480px ── */
+@media (max-width: 480px) {
+
+  /* Landing */
+  #page-landing {
+    padding: 28px 14px;
+  }
+
+  .hero-title {
+    font-size: clamp(1.9rem, 11vw, 2.8rem);
+    line-height: 1.15;
+  }
+
+  .hero-subtitle {
+    font-size: 0.93rem;
+    margin-bottom: 24px;
+  }
+
+  .made-by {
+    font-size: 0.82rem;
+  }
+
+  .domain-pills {
+    gap: 6px;
+    margin-bottom: 28px;
+  }
+
+  .pill {
+    font-size: 0.75rem;
+    padding: 6px 12px;
+  }
+
+  .btn-primary {
+    width: 100%;
+    justify-content: center;
+    padding: 15px 20px;
+    font-size: 1rem;
+  }
+
+  .landing-note {
+    font-size: 0.75rem;
+  }
+
+  /* Quiz header */
+  .quiz-header {
+    padding: 12px 14px;
+    gap: 8px;
+  }
+
+  .progress-text {
+    font-size: 0.74rem;
+  }
+
+  .progress-bar-bg {
+    height: 5px;
+  }
+
+  /* Question card */
+  .question-card {
+    padding: 22px 16px;
+    border-radius: 18px;
+  }
+
+  .question-number {
+    font-size: 0.72rem;
+    margin-bottom: 8px;
+  }
+
+  .question-text {
+    font-size: 1rem;
+    margin-bottom: 20px;
+    line-height: 1.55;
+  }
+
+  /* Options — larger tap targets on touch */
+  .options-grid {
+    gap: 8px;
+    margin-bottom: 22px;
+  }
+
+  .option-btn {
+    padding: 14px 12px;
+    font-size: 0.88rem;
+    gap: 10px;
+    border-radius: 12px;
+  }
+
+  .option-icon {
+    width: 26px;
+    height: 26px;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+  }
+
+  .option-value {
+    font-size: 0.7rem;
+  }
+
+  /* Nav buttons */
+  .nav-row {
+    gap: 8px;
+  }
+
+  .btn-nav {
+    padding: 11px 10px;
+    font-size: 0.82rem;
+    border-radius: 12px;
+  }
+
+  /* Submit button */
+  .btn-submit {
+    padding: 14px;
+    font-size: 0.93rem;
+  }
+
+  /* Results */
+  #page-results {
+    padding: 28px 12px 44px;
+  }
+
+  .results-header {
+    margin-bottom: 28px;
+  }
+
+  .results-badge {
+    font-size: 0.72rem;
+    padding: 5px 14px;
+  }
+
+  .results-title {
+    font-size: clamp(1.3rem, 7vw, 1.9rem);
+  }
+
+  .results-subtitle {
+    font-size: 0.88rem;
+  }
+
+  /* Score cards — 2 columns on small phones */
+  .scores-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+
+  .score-card {
+    padding: 20px 14px;
+    border-radius: 16px;
+  }
+
+  .score-icon {
+    font-size: 1.6rem;
+  }
+
+  .score-label {
+    font-size: 0.68rem;
+    margin-bottom: 8px;
+  }
+
+  .score-value {
+    font-size: 1.8rem;
+  }
+
+  .score-pct-label {
+    font-size: 0.68rem;
+  }
+
+  /* Radar chart */
+  .radar-section {
+    padding: 20px 10px;
+    margin-bottom: 18px;
+    border-radius: 18px;
+  }
+
+  .chart-title {
+    font-size: 0.72rem;
+    margin-bottom: 18px;
+  }
+
+  #radar-chart {
+    max-width: 260px;
+    width: 100%;
+    height: auto;
+  }
+
+  /* Top domain */
+  .top-domain-card {
+    padding: 18px 16px;
+    margin-bottom: 18px;
+    border-radius: 18px;
+    gap: 10px;
+  }
+
+  .top-icon {
+    font-size: 2.4rem;
+  }
+
+  .top-label {
+    font-size: 0.68rem;
+  }
+
+  .top-name {
+    font-size: 1.25rem;
+  }
+
+  .top-score {
+    font-size: 0.88rem;
+  }
+
+  /* JSON block */
+  .raw-output {
+    margin-bottom: 22px;
+    border-radius: 14px;
+  }
+
+  .json-pre {
+    font-size: 0.75rem;
+    padding: 12px;
+    line-height: 1.7;
+  }
+
+  /* Retake button */
+  .btn-retake {
+    width: 100%;
+  }
+}
+
+/* ── Very small phones: ≤ 360px ── */
+@media (max-width: 360px) {
+  .hero-title {
+    font-size: 1.75rem;
+  }
+
+  .scores-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .score-card {
+    padding: 18px 16px;
+  }
+
+  .option-btn {
+    font-size: 0.83rem;
+  }
+
+  #radar-chart {
+    max-width: 230px;
+  }
+}
+
+/* ── Large screens: ≥ 1200px ── */
+@media (min-width: 1200px) {
+  .question-card {
+    padding: 48px 52px;
+  }
+
+  .quiz-body {
+    padding: 50px 30px 80px;
+  }
+
+  .results-container {
+    max-width: 1000px;
+  }
+
+  .scores-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* ── Touch device tap highlight removal ── */
+@media (hover: none) {
+  .option-btn:hover {
+    transform: none;
+    border-color: rgba(255, 255, 255, 0.08);
+    color: var(--text-secondary);
+  }
+
+  .option-btn:hover::before {
+    opacity: 0;
+  }
+
+  .option-btn:active {
+    transform: scale(0.98);
+  }
+
+  .btn-primary:hover {
+    transform: none;
+    box-shadow: 0 4px 30px rgba(139, 92, 246, 0.4);
+  }
+
+  .btn-primary:active {
+    transform: scale(0.97);
+  }
+
+  .score-card:hover {
+    transform: none;
   }
 }
