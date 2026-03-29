@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Career Intelligence Engine</title>
+    <meta name="description"
+        content="Discover your ideal career path with the Anti-Gravity Career Intelligence Engine — a precision behavioral scoring system." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- Animated background -->
+    <div class="bg-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="orb orb-4"></div>
+    </div>
+
+    <!-- LANDING PAGE -->
+    <section id="page-landing" class="page active">
+        <div class="landing-container">
+            <div class="made-by">Made by <span>Paras Patil</span></div>
+            <h1 class="hero-title">
+                Discover Your<br />
+                <span class="gradient-text">Career DNA</span>
+            </h1>
+            <p class="hero-subtitle">
+                100 precision-calibrated behavioral questions.<br />
+                4 domain scores. One definitive career direction.
+            </p>
+            <div class="domain-pills">
+                <span class="pill pill-medical">🩺 Medical</span>
+                <span class="pill pill-engineering">⚙️ Engineering</span>
+                <span class="pill pill-government">🏛️ Government</span>
+                <span class="pill pill-neutral">🧠 Neutral</span>
+            </div>
+            <button class="btn-primary" id="btn-start" onclick="startAssessment()">
+                Begin Assessment
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <path d="M5 12h14M12 5l7 7-7 7" />
+                </svg>
+            </button>
+            <p class="landing-note">~8–12 minutes &nbsp;|&nbsp; 100 Questions &nbsp;|&nbsp; Instant Results</p>
+        </div>
+    </section>
+
+    <!-- QUIZ PAGE -->
+    <section id="page-quiz" class="page">
+        <div class="quiz-header">
+
+            <div class="progress-container">
+                <div class="progress-text">
+                    <span id="q-current">1</span> / <span id="q-total">100</span>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="progress-fill"></div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="quiz-body">
+            <div class="question-card" id="question-card">
+                <div class="question-number" id="q-label">Q1</div>
+                <div class="question-text" id="q-text">Loading...</div>
+                <div class="options-grid" id="options-grid"></div>
+                <div class="nav-row">
+                    <button class="btn-nav btn-prev" id="btn-prev" onclick="prevQuestion()">← Prev</button>
+                    <button class="btn-nav btn-next" id="btn-next" onclick="nextQuestion()">Next →</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RESULTS PAGE -->
+    <section id="page-results" class="page">
+        <div class="results-container">
+            <div class="results-header">
+                <div class="results-badge">✅ Assessment Complete</div>
+                <h2 class="results-title">Your Career Intelligence <span class="gradient-text">Score Report</span></h2>
+                <p class="results-subtitle">Based on your 100 behavioral responses</p>
+            </div>
+
+            <div class="scores-grid" id="scores-grid"></div>
+
+            <div class="radar-section">
+                <h3 class="chart-title">Domain Profile Overview</h3>
+                <canvas id="radar-chart" width="400" height="400"></canvas>
+            </div>
+
+            <div class="top-domain-card" id="top-domain-card"></div>
+
+            <div class="raw-output">
+                <div class="raw-label">
+                    <span>📊 Raw JSON Output</span>
+                    <button class="copy-btn" onclick="copyJSON()">Copy</button>
+                </div>
+                <pre id="json-output" class="json-pre"></pre>
+            </div>
+
+            <button class="btn-primary btn-retake" onclick="retakeAssessment()">
+                ↺ Retake Assessment
+            </button>
+        </div>
+    </section>
+
+    <script src="engine.js"></script>
+</body>
+
+</html>
